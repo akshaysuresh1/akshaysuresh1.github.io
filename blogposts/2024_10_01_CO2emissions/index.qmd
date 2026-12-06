@@ -85,15 +85,15 @@ Consider targets $\{y_i\}_{i=1}^n$ and model predictions $\{\widehat{y_i}\}_{i=1
 - **Generation models** (L1-regularized linear regression) aggregate unit level capacity factor estimates from the sounding models to derive time-averaged unit- and plant-level capacity factor values.
 
 \begin{align}
-\mathrm{Annual \ average \ unit \mbox{-} level \ power \ generation} =  
+{\rm Annual \ average \ unit \text{-} level \ power \ generation} =  
 \ &\left({\rm Hourly \ capacity \ factor} \right) \times \\
 &\left({\rm Maximum \ capacity \ of \ unit} \right) \times \\
 &({\rm No. \ of \ hours \ in \ a \ year}).
 \end{align}
 
 \begin{align}
-\mathrm{Annual \ average \ unit \mbox{-} level \ emissions} = \ &{\rm Carbon \ intensity (fuel \ type, prime \ mover, \ country)} \times \\
-& \mathrm{Annual \ average \ unit \mbox{-} level \ power \ generation}.
+{\rm Annual \ average \ unit \text{-} level \ emissions} = \ &{\rm Carbon \ intensity (fuel \ type, prime \ mover, \ country)} \times \\
+& {\rm Annual \ average \ unit \text{-} level \ power \ generation}.
 \end{align}
 
 The annual average CO$_2$ emissions of a power plant are finally obtained through a weighted sum of emissions estimates from its constituent NDT and FGD units. 

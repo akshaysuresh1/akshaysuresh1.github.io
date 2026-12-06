@@ -137,6 +137,7 @@ toc: true
                         <li>Convolutional neural networks</li>
                         <li>Recurrent neural networks</li>
                         <li>Long short-term memory networks</li>
+                        <li>Vision Transformers</li>
                     </ul></li>
                 <li>Unsupervised learning:
                     <ul class="a">
@@ -144,7 +145,7 @@ toc: true
                         <li>Gaussian mixture models</li>
                     </ul></li>
                 <li>Reinforcement learning</li>
-                <li>Principal component analysis</li>
+                <li>Principal component analysis, tSNE, and UMAP</li>
                 <li>Batch and stochastic gradient descent, Adam optimization</li>
             </ul>
         </td>    

@@ -11,6 +11,7 @@ categories: [Geospatial Data Science, Computer Vision, AI for Climate]
 :::{.callout-note}
 - **GitHub repository:** [Link](https://github.com/akshaysuresh1/amazonforest_segmentation)
 - **Programming languages:** Python (numpy, pandas, geopandas, scipy, matplotlib), PyTorch
+- **3-min. Video Summary:** [YouTube link](https://youtu.be/izCkgg_41Sw?si=KsUJ20j5_viKW1nv)
 - **Industry tools:** CircleCI (CI/CD), Dagster (workflow orchestration), Weights & Biases (model versioning)
 - **W&B Project:** [URL](https://wandb.ai/akshaysuresh1/amazonforest_segmentation)
 - **Key software engineering learnings:** Test-driven development, Workflow orchestration

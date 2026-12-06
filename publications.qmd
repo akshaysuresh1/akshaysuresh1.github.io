@@ -11,7 +11,7 @@ toc: true
 
 ### {{< fa receipt >}} Refereed Journal Articles
 
-<u>Astronomy:</u> 9 publications during 2016 &ndash; 2023 (7 first-author, 2 co-author).
+<u>Astronomy:</u> 9 publications during 2017 &ndash; 2023 (7 first-author, 2 co-author).
 
 1. <b>Suresh,&nbsp;A.</b>, Gajjar,&nbsp;V., Nagarajan,&nbsp;P., Sheikh,&nbsp;S.&nbsp;Z., et al., (9 authors), <i>A 4&ndash;8&nbsp;GHz Galactic Center Search for Periodic Technosignatures</i>, [2023 AJ 165 255](https://doi.org/10.3847/1538-3881/acccf0). [[Reuters press release](https://www.reuters.com/science/scientists-expand-search-signs-intelligent-alien-life-2023-05-31/)]
 
