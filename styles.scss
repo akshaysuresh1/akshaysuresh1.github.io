@@ -352,3 +352,34 @@ iframe {
 // Employment-type badge palette (industry = muted steel-blue, academic = dark-sage-green)
 .badge.emp-industry  { background-color: #6E8FAD;         color: #fff; font-size: 0.72em; }
 .badge.emp-academic  { background-color: $dark-sage-green; color: #fff; font-size: 0.72em; }
+
+// News list (landing page): two-column date / description grid
+dl.news {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 2rem;
+  row-gap: 0.5rem;
+  margin: 0;
+  text-align: left; // body is justified by default
+}
+
+dl.news dt {
+  color: $dim-gray;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+dl.news dd {
+  margin: 0;
+}
+
+// Stack date above text on narrow screens
+@media (max-width: 576px) {
+  dl.news {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  dl.news dd {
+    margin-bottom: 0.75rem;
+  }
+}

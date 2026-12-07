@@ -29,7 +29,7 @@ about:
 ---
 
 ### Machine Learning Researcher | Computer Vision, GeoAI & Physics | Astronomy PhD
----
+***
 
 I am a physicist building AI and signal processing systems that accelerate scientific discovery, from searching terabytes of astronomy data for signs of life beyond the Earth to shipping production geospatial foundation models for climate action. I combine the academic rigor of a scientist with the execution focus of an engineer, having shipped production ML systems at leading AI startups in London.
 
@@ -42,3 +42,19 @@ I am a physicist building AI and signal processing systems that accelerate scien
 * Developed a [scalable tool for near real-time forecasts of earthquake counts from underground carbon storage](https://akshaysuresh1.com/projects/2022_08_31_FDL_CO2/), enabling proactive seismic hazard mitigation.
 
 Check out my [About](about.qmd) and [Projects](projects.qmd) pages to learn about my educational background and workplace experiences. I  maintain a [blog](blog.qmd), where I occasionally post about readings that catch my interest. Outside of work, I enjoy following cricket, playing board games, and going out on nature walks.
+
+### News (2025 – Present)
+***
+
+```{=html}
+<dl class="news">
+  <dt>12/2026</dt>
+  <dd>Attended NeurIPS 2026 in Sydney</dd>
+
+  <dt>07/2025 – 05/2026</dt>
+  <dd>Worked as a Machine Learning Engineer at Treefera</dd>
+
+  <dt>05/2025 – 07/2025</dt>
+  <dd>Joined Faculty AI as a Data Science Fellow</dd>
+</dl>
+```
