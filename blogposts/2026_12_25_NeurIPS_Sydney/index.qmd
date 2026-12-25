@@ -1,0 +1,47 @@
+---
+title: "My Learnings from NeurIPS 2026"
+author: Akshay Suresh
+date: 2026-12-25
+image: media/neurips2026_sydney.jpg
+description: NeurIPS, short for Neural Information Processing Systems, is an annual research conference focused on cutting-edge developments in artificial intelligence and computational neuroscience. In December 2026, it was held simultaneously across three venues for the first time, namely Sydney, Atlanta, and Paris. Here, I share my observations and reflections from attending the main event in Sydney.
+categories: [Conference Reflections]
+---
+---
+
+As a first-time attendee at NeurIPS, my goal was to immerse myself in the latest developments across diverse fields, including large language models (LLMs), world models for physical AI, and AI for Science.
+
+My research philosophy is to dive deep into a particular domain for a period of time and then move on to another, allowing fresh ideas and perspectives to renew my enthusiasm and inspire new directions. This approach requires me to stay abreast of developments across multiple fields in AI and science, not only to identify potential avenues for future exploration but also to discover ideas and insights that I can bring back to my current research.
+
+## Overall Observations
+- **Cross-pollination of ideas across fields:** Cutting-edge research increasingly draws on ideas and techniques from seemingly disparate areas. At NeurIPS, this was particularly evident in the interplay between LLM scaling laws, world models, and sparse autoencoders for mechanistic interpretability.
+- **A growing emphasis on scalability:** Drawing on lessons from decades of research, there is a growing focus on developing methods that scale effectively. Parallelizability is an important part of this equation. Approaches that enable greater parallel computation at test time are increasingly well-positioned to succeed.
+- **Inference-time parallelization as the next frontier:** Transformers helped drive the current AI revolution by replacing recurrent neural networks (RNNs) with architectures that allow significantly greater parallelization during training. A natural next frontier is to extend this paradigm to inference. As test-time scaling becomes increasingly important, methods that better exploit parallel computation at inference time could have a decisive advantage.
+- **Oral presentations that challenge assumptions and open new directions:** The research selected for oral presentations often either challenged fundamental assumptions in a field or introduced entirely new directions of thinking. For instance, a talk in oral session 1B explored compute- and data-optimal scaling laws for pretraining. With much of the readily available text data already incorporated into LLMs, data, rather than compute, could increasingly become the bottleneck for pretraining. Another example came from a talk in session 2D, which introduced Diagonal Spherical Neural Operators to model heterogeneous dynamics and distortions on the Earth's surface. This approach addresses a key limitation of conventional Spherical Neural Operators, which assume homogeneity across the sphere.
+
+## Sessions of Interest
+:::{.callout-caution}
+## Disclaimer
+The content below reflects my personal takeaways from the talks I found appealing at the conference and may not capture everything presented. If you notice any inconsistencies with the speakers' original remarks, please feel free to reach out.
+:::
+- Day 1: Expos
+    - [Training Data Expires Faster Than Ever (Tom Tang, Abaka AI)](subpages/day1-abaka-ai.qmd)
+    - [From Representation to Discovery: A World Model of Protein Biology (Biohub)](subpages/day1-biohub.qmd)
+- Day 2: Tutorials
+    - The Principles of Diffusion Models: Towards Fast and Scalable LLMs
+- Day 3
+    - **Invited Talk:** Scaling Experience in the Wild: Building the Industrial Learning Loop (Tie-Yan Liu, Zhongguancun Academy, China)
+    - **Test of Time Award:** Equality of Opportunity in Supervised Learning (Moritz Hardt, Eric Price, Nati Srebro)
+    - **Invited Talk:** Why and How to Bridge the Growing Divide in the Two Cultures (Barbara E. Engelhardt, Princeton University, USA)
+    - Orals 1D: Computational Neuroscience and Brain Decoding
+- Day 4
+    - **Possner Lecture:** The Better AIngels of our Future (Satinder Singh, Google DeepMind & University of Michigan)
+    - **Invited Talk:** To score or not to score (Cheng Soon Ong, CSIRO)
+    - Orals 2A: LLM Training, Scaling & Efficient Reasoning
+- Day 5
+    - **Invited Talk:** The Knowledge Box: AI and Epistemic Dispossession (Shannon Vallor, University of Edinburgh)
+    - **Sejnowski-Hinton Award:** Overcoming Catastrophic Forgetting in Neural Networks (Speaker: Razvan Pascanu)
+    - **Invited Talk:** The Future of AI Evaluation (José Hernández-Orallo, University of Cambridge, UK)
+    - Orals 3D: Time Series, Earth & Climate Modeling
+- Day 6: World Models for Physical AI (Workshop)
+- Day 7: XAI4Science - Knowledge Discovery and Trust through Interpretable Foundation Models (Workshop) 
+

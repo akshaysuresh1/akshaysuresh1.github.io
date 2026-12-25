@@ -204,10 +204,13 @@ footer {
 // trestles panel widths (landing page)
 .about-entity {
   flex: 0 0 30% !important;
+  border-right: 1px solid $gray;
+  padding-right: 25px;
 }
 
 .about-contents {
   flex: 1 1 70% !important;
+  padding-right: 25px;
 }
 
 // button text size (landing page)
@@ -224,6 +227,13 @@ footer {
 .card {
   background-color: $cream;
   //border-radius: 5.25em;
+}
+
+// Blog listing: horizontal separators between posts
+.quarto-listing-default .quarto-post {
+  border-bottom: 1px solid $gray;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
 }
 
 // listing description text styling
@@ -382,4 +392,8 @@ dl.news dd {
   dl.news dd {
     margin-bottom: 0.75rem;
   }
+}
+
+.small-space {
+  height: 20px;
 }

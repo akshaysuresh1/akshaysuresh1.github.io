@@ -1,0 +1,41 @@
+---
+title: "Training Data Expires Faster Than Ever (Tom Tang, Abaka AI)"
+toc: false
+---
+---
+
+Abaka AI’s business model revolves around collecting and supplying training data valuable to frontier AI labs. At NeurIPS, CEO Tom Tang described how the data needed to train frontier models has changed since 2022, and why these data now go out of date increasingly quickly.
+
+Before ChatGPT arrived in 2022, data suppliers sold annotated labels. Think of a bounding box around a person in a photo, or a tag marking which images contain a cat (much like a website’s “select all the squares” security check). Labels were cheap to collect, and large labeled datasets such as ImageNet and COCO powered AI development for close to a decade.
+
+ChatGPT, pretrained on vast amounts of internet text, shifted suppliers’ focus from labels to high-quality post-training data.
+
+- **2022: Preferences.** Raters compare two responses and pick the better one.
+- **2023: Expert answers.** Subject-matter specialists verify and improve AI-generated responses
+- **2024: Hard problems.** Humans propose difficult tasks, and another AI checks the model’s results.
+- **2025: Practice workplaces.** AI agents act, fail and retry in simulated settings until they succeed.
+
+Each step has raised the price of data, from cents per label to tens of dollars per expert answer and $200–$2,000 per hard task. Meanwhile, shelf life of data has collapsed. Labels stayed valuable from 2012 to 2022, expert answers for two to three years, and hard tasks for only two to three quarters.
+
+:::{.callout-note}
+**What retires a dataset?** Either the model learns it, or a frontier lab starts producing it in-house.
+:::
+<div class="small-space"></div>
+
+## So how can data suppliers stay relevant?
+**Benchmaxxing.** Build a benchmark that today’s evaluations are missing and frontier models struggle with, gather data targeting it, and show that adding the data to post-training improves performance substantially (e.g., a leap from 30% or less to above 60%).
+
+## Five shifts in how frontier models learn
+
+1. **Shelf lives are shrinking.** Models already score 70% or higher on most benchmarks from 2024–2025, and fixed training tasks go stale. The solution is to implement dynamic tasks that grow progressively harder over time.
+2.	**Data are moving from performed to recorded.** Agents now tackle long, complex tasks involving tool switches, detours and corrections. In these recordings, the first wrong step is the most useful label.
+3.	**People are moving from writing answers to checking them.** The job is to pose a problem at which the model fails and then provide the correct answer.
+4.	**Physical AI needs data the internet lacks.** World models for robots and autonomous vehicles could draw on 10,000–100,000 hours of footage from wearable cameras and drones. In addition, games, 3D scenes and CAD files capture what text cannot, such as space, physics and sensory feedback. The ultimate goal is to learn better robot policies, but which data will help best achieve that objective remains ambiguous.
+5.	**Enterprises are becoming model trainers.** They are starting to post-train models on their own proprietary data.
+
+::: {.callout-tip}
+## Food for Thought
+If models are increasingly trained to target specific benchmarks, what happens to their overall performance? What new capabilities can emerge beyond the narrow scope of those evaluation frameworks?
+:::
+
+

@@ -1,0 +1,66 @@
+---
+title: "From Representation to Discovery: A World Model of Protein Biology (Biohub)"
+toc: false
+---
+---
+
+Biohub is a non-profit organization whose mission is to cure and prevent all disease. Toward that goal, it builds biological datasets and AI models to understand biology and to predict and treat disease. At NeurIPS 2026, Biohub researchers presented three connected resources.
+
+- **ESM Cambrian (ESMC):** A protein language model,
+- **ESMFold2:** A model for protein structure prediction and design, and 
+- **ESM Atlas:** A map of protein structure and function.
+
+:::{.callout-note}
+## Resources
+* ESM Cambrian Blog: [Link](https://biohub.org/blog/esm-cambrian-unsupervised-learning/)
+* ESM Cambrian Technical Details: [Preprint](https://www.biorxiv.org/content/10.64898/2026.06.03.729735v1)
+:::
+<div class="small-space"></div>
+
+## Proteins as a Language
+
+Proteins are chains of amino acids that fold into three-dimensional shapes and perform specific tasks in living organisms. There are 20 standard amino acids. Therefore, a protein sequence can be written as text in a 20-letter alphabet.
+
+Structure refers to the protein’s physical arrangement: its sequence, its local helices and strands, and its overall 3D shape. Function is what it does, such as speeding up a reaction, binding a partner or carrying a molecule. The two are linked but not interchangeable. Similar shapes can do different jobs, and different shapes can arrive at the same chemistry.
+
+Because protein sequences can be written as text, an AI model can learn from them through masked language modeling. Some amino acids are hidden, and the model learns to guess them from the rest of the chain. No structure or function labels are needed.
+
+## Meet ESMC
+
+ESMC is a protein language model trained on about 2.8&nbsp;billion protein sequences, most of them from metagenomics. Sources include microbes from plant roots, permafrost and the ocean floor. The model itself comes in three sizes: 300&nbsp;million, 600&nbsp;million and 6&nbsp;billion parameters, with 30, 36 and 80&nbsp;layers respectively.
+
+### How do we know ESMC has learned structure?
+Two amino acids far apart in the chain can end up touching once the protein folds. This is called a structural contact. To see whether ESMC has picked up on contacts, researchers look at its attention maps, which record how strongly the model relates each position to every other.
+
+A simple statistical model (logistic regression) is fitted on a subset of attention heads, using known structures from a small number of protein families. It then predicts contacts in other proteins.
+
+The score is called **precision at L (P@L)**. For a protein of L amino acids, take the L most confident predictions and ask what fraction are real contacts. With 100&nbsp;amino&nbsp;acids and 60&nbsp;correct out of the top 100 guesses, P@L is&nbsp;0.60. The long-range version counts only pairs at least 24 positions apart. Benchmarks included CASP15, a community test set for structure prediction, while the scaling analysis used held-out experimental structures.
+
+### ESMC Scaling Law
+
+<img class="center-img" src="../media/biohub_preprint_fig1b.png" width=50% alt="ESMC Scaling Law" style="border: 1px solid black;">
+
+::: {.figure-caption}
+Log-linear relationship observed between the precision at long-range structure prediction and ESMC training compute. Reference: Figure&nbsp;1B of [Candido et al. (2026)](https://www.biorxiv.org/content/10.64898/2026.06.03.729735v1).
+:::
+
+Figure&nbsp;1B (shown above) of the ESMC preprint plots long-range P@L against training compute, measured in FLOPs (total arithmetic operations). The relationship is log-linear. Each tenfold increase in compute adds about 0.115 to the score. The authors’ results suggest that the much larger training datasets help ESMC keep improving. This finding holds over the range tested, and precision can never exceed 1. The team also reported that making ESMC deeper rather than wider improved test performance.
+
+### ESMC Model Internals
+To probe function, the researchers used Enzyme Commission (EC) numbers, a four-part code that classifies enzymes by the reactions they carry out. ESMC turns each protein into a list of numbers, which you can picture as a point on a map. If an enzyme’s 100 nearest neighbors mostly share its EC class, the map is well organized by function. This test is called k-nearest neighbors classification.
+
+<img class="center-img" src="../media/biohub_preprint_fig1d.png" width=50% alt="Emergence of function and long-range structure prediciton in ESMC at different layers" style="border: 1px solid black;">
+
+::: {.figure-caption}
+Emergence of long-range protein structure (green curve) and function prediction (purple curve) in different layers of the ESMC 6B model. Amino acid organization around function (measured via k-nearest neighbors accuracy in EC classification) peaks between layers 50-60. Meanwhile, information about long-range structure peaks in the penultimate layer of the model. Reference: Figure&nbsp;1D of [Candido et al. (2026)](https://www.biorxiv.org/content/10.64898/2026.06.03.729735v1).
+:::
+
+Figure&nbsp;1D (shown above) of the preprint shows the results across the 80 layers of the 6-billion-parameter model. **Function is easiest to read out around layers 50–60. Long-range contact information stays low until about layer 40, then rises sharply and peaks in the penultimate layer.** 
+
+## From Understanding to Structures and Designs
+ESMFold2 builds on ESMC’s representations to predict the 3D&nbsp;structures of proteins and their complexes, and can work from a single sequence. Its streamlined architecture predicts a 1,024-residue structure in 15.8&nbsp;seconds. Primarily through the removal of triangle attention in its architecture, ESMFold2 achieves a 1.3&nbsp;times speedup over AlphaFold3 in the researchers’ tests. The researchers also used it to design proteins that bound five therapeutically relevant targets in laboratory experiments. Binding is an early step, not proof of a working medicine.
+
+## A map of the protein universe
+The ESM Atlas brings together 6.8 billion protein sequences from across Earth’s biodiversity, with 1.1 billion predicted structures for representative sequences. It groups proteins using ESMC’s learned features, helping researchers spot possible connections between well-studied proteins and unfamiliar ones. These are predictions and leads, which still need experimental testing.
+
+Together, the three resources tell one story. A model that learns to fill in missing amino acids picks up information about structure and function, and that information can then be used to predict, design and explore.
