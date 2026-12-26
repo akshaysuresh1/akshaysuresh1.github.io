@@ -1,0 +1,97 @@
+---
+title: "The Principles of Diffusion Models: Towards Fast and Scalable LLMs"
+toc: false
+---
+---
+
+:::{.callout-note}
+## Resources
+* Tutorial instructors: Jesse Lai (Sony AI), Subham Sahoo (MBZUAI, IFM), Stefano Ermon (Stanford)
+* Tutorial homepage: [Link](https://d-llms.com/neurips26/)
+* Key references:
+    1. Sutton, R., 2019, *"The Bitter Lesson"*. ([Link](http://www.incompleteideas.net/IncIdeas/BitterLesson.html))
+    2.  Austin et al., 2021, *"Structured Denoising Diffusion Models in Discrete State-Spaces"*, [NeurIPS 2021](https://arxiv.org/abs/2107.03006).
+    3.  Leviathan et al., 2023, *"Fast Inference from Transformers via Speculative Decoding"*, [ICML 2023](https://arxiv.org/pdf/2211.17192).
+    4.  Sahoo et al., 2026, *"Unlocking Lossless Speedups in LLMs via Discrete Diffusion"*, [arXiv:2609.04010](https://arxiv.org/abs/2609.04010).
+    5.  Liu et al., 2026, *"Speculative Decoding: Performance or Illusion?"*, [MLSys 2026](https://proceedings.mlsys.org/paper_files/paper/2026/file/554e056fe2b6d9fd27ffcd3367ae1267-Paper-Conference.pdf).
+    6.  Chen et al., 2026, *"ReSpec: Towards Optimizing Speculative Decoding in Reinforcement Learning Systems"*, [MLSys 2026](https://arxiv.org/pdf/2510.26475).
+:::
+<div class="small-space"></div>
+
+::: {style="text-align: center;"}
+> ***"Over the long run, methods that scale with computation tend to beat methods that rely on hand-designed structure."***
+>
+> *(A paraphrase of Richard Sutton’s “The Bitter Lesson”, 2019)*
+:::
+
+Inspired by the above quote, this tutorial motivated diffusion as a route to faster and more scalable LLMs, with a focus on augmenting standard autoregressive (AR) models.
+
+AR models generate text from left to right using causal attention, which is a sensible inductive bias for text and code. However, inference is slow because each decoding step produces only one token. Diffusion LLMs can generate many tokens at once, and they typically use bidirectional attention. Generation takes T denoising steps, where a larger T leads to greater quality at the cost of more compute.
+
+Today’s diffusion LLMs face two practical hurdles. They often trail comparable AR models in generation quality. Their speed advantage also fades at large batch sizes. Augmenting an AR model with diffusion aims to solve both.
+
+## Background on diffusion
+
+Diffusion is a probabilistic framework in which a model learns to recover structure from noise. It has two parts. A fixed forward stationary noise process gradually corrupts clean data. A learned reverse process denoises step by step. During training, we corrupt a clean input to a random noise level. The model then learns to recover the input.
+
+For images, the forward process typically adds Gaussian noise. For text, one option is to randomly mask a subset of tokens. Another is to replace them with random tokens. The denoiser is usually a deep neural network, which is trained to learn a variational approximation to the reverse of the noising process.
+
+### How does diffusion generate text?
+Take masked diffusion as an example. We start at $t = 1$ with every position masked. We then move from a noisier sequence $x_t$ to a cleaner sequence $x_s$, where $s < t$.
+
+1.  The model predicts a token distribution for every masked position in parallel.
+2.  Each masked position is unmasked with probability $(p_s - p_t) / (1 - p_t)$. Its token is sampled from the predicted distribution.
+3.  All other positions stay as they are.
+
+We repeat these steps until we reach $x_0$, the fully unmasked text. Here $p_t$ is the probability that a token is still clean at time t. It falls from 1 at $t = 0$ to 0 at $t = 1$.
+
+### Diffusion as a Hierarchical VAE
+
+A diffusion model resembles a hierarchical variational autoencoder. The noisy sequences $x_1$ to $x_T$ act as layers of latent variables. The forward process $q$ plays the role of the encoder. The reverse model $p_{\theta}$ plays the role of the decoder. Unlike in a typical VAE, the encoder is fixed and every latent has the same size as the data.
+The exact likelihood requires summing over all noising paths, which is intractable. We therefore maximize the evidence lower bound (ELBO).
+
+\begin{equation}
+\log \ p_{\theta}(x_0) ≥ \mathbb{E}_q [\log p_{\theta}(x_{0:T}) - \log q(x_{1:T} | x_0) ]
+\end{equation}
+
+The negative ELBO splits into one term per noise level.
+\begin{equation}
+\mathbb{L} = KL (q(x_T | x_0) || p(x_T) ) + \sum_{t=2}^{T} \mathbb{E}_q  [KL (q(x_{t-1} | x_t, x_0) || p_{\theta}(x_{t-1} | x_t) )]
+  - \mathbb{E}_q [\log p_{\theta}(x_0 | x_1)]
+\end{equation}
+
+The first term has no trainable parameters. The middle terms teach each reverse step to match the true posterior. The last term rewards accurate reconstruction. For masked diffusion, this objective reduces to a weighted cross-entropy on the masked tokens. The ELBO is used for training and likelihood estimation. It is not a step in the sampling loop.
+
+### The memory bottleneck and speculative decoding
+
+An AR model must read its weights and key-value (KV) cache from memory to produce each new token. At small batch sizes, memory bandwidth often limits speed more than compute does.
+
+Speculative decoding eases this bottleneck with two models. A small drafter proposes several tokens. The large target model then checks them all in one parallel pass. Each token is accepted with a probability that compares the target and drafter distributions. At the first rejection, the remaining draft is discarded and a corrected token is sampled. The output follows the target model’s distribution exactly. In effect, we spend spare compute to make fewer trips to memory. Thos approach has a few limitations. 
+
+1. A good drafter must be designed, trained, and kept aligned with the target. 
+2. Speedups also shrink at large batch sizes. Little compute is spare there, and checking rejected tokens is wasted work. Some configurations even become slower than plain AR decoding. 
+3. Reinforcement learning (RL) adds another challenge. Simply plugging in speculative decoding may not give consistent speedups, partly because the drafter goes stale as the target changes. Adaptive systems such as ReSpec ([Chen et al., 2026](https://arxiv.org/pdf/2510.26475)) are designed to address this challenge.
+
+## Diffusion-augmented LLMs
+
+Diffusion-augmented LLMs borrow the draft-and-verify idea from speculative decoding but need no separate draft model. A single architecture has two pathways - AR and diffusion. The AR weights determine generation quality. Lightweight diffusion weights, implemented as LoRA adapters, provide speed. 
+
+The tutorial’s example of such a model is called [Uno](https://s-sahoo.com/uno/). The goal is to draft a block of tokens in one step and maximise the length of the accepted prefix. The draft pathway uses the AR and diffusion weights together. It starts from random tokens and uses a block-causal attention mask. The AR weights alone then verify the draft. A family of samplers called $\Psi$-Spec handles this verification process and preserves the AR output distribution. The samplers can also spend more denoising steps without lengthening the context. The value of this form of inference-time scaling is still to be explored.
+
+### How are they trained?
+Training adds a compute-light stage called diffusion distillation. The AR weights stay frozen while the diffusion weights learn to mimic them. To speed up RL, this stage sits between supervised fine-tuning and RL post-training. If only faster inference is needed, it can follow all AR training or be added to an open-weight model.
+
+During RL, the AR weights are updated but the adapters are not retrained.
+
+### Key takeaways
+- Diffusion LLMs are not yet the default at frontier AI labs, although Google has released DiffusionGemma. Quality loss and weak speedups at large batch sizes are important hurdles.
+- Speedups at a batch size of 1 tell only part of the story. Agentic workloads often send many requests at once.
+- The adapters do not have to be trained on the same data as the AR model. Uno still gave speedups when its adapters learned from a different dataset.
+
+### Results
+[Sahoo et al. (2026)](https://arxiv.org/abs/2609.04010) compared Uno with two speculative decoding methods, EAGLE-3 and DFlash, using Qwen3-8B on a single H200 GPU. At the largest batch size, Uno reached about 5,700 tokens per second. DFlash reached about 5,400 and EAGLE-3 about 4,900. Uno also added fewer parameters and used less peak memory.
+
+The RL results are promising too. Frozen adapters gave up to a 40% end-to-end training speedup, mainly for math and code. Gains were smaller for tool use and search, where tool calls took most of the time. See [Sahoo et al. (2026)](https://arxiv.org/abs/2609.04010) for details.
+
+### A sidenote on Gaussian diffusion for discrete data
+Tokens are discrete, but their embeddings live in a continuous space. We can therefore add Gaussian noise to the token embeddings according to a schedule. The model learns to recover the clean embeddings. These are then decoded back into tokens.

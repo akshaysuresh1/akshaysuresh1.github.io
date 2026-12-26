@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://akshaysuresh1.com/index.html</loc>
-    <lastmod>2026-12-25T12:18:14.805Z</lastmod>
+    <lastmod>2026-12-26T23:14:24.804Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blog.html</loc>
-    <lastmod>2026-12-25T13:36:13.764Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.913Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/publications.html</loc>
-    <lastmod>2026-12-24T18:22:36.082Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.226Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/awards.html</loc>
@@ -18,19 +18,19 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2024_05_14_LiDARSolarPotential/index.html</loc>
-    <lastmod>2026-09-21T09:34:01.070Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.206Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2019_12_15_CNNclassifier/index.html</loc>
-    <lastmod>2026-09-21T09:34:01.051Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.180Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2025_06_15_AmazonForestSegmentation/index.html</loc>
-    <lastmod>2026-12-24T18:22:36.082Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.218Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2022_08_31_FDL_CO2/index.html</loc>
-    <lastmod>2026-09-21T09:34:01.061Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.193Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2024_01_19_AIigningAIwithClimate/index.html</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/index.html</loc>
-    <lastmod>2026-12-25T13:36:17.312Z</lastmod>
+    <lastmod>2026-12-26T23:11:44.396Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2024_10_01_CO2emissions/index.html</loc>
@@ -58,15 +58,15 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2023_05_01_agriviz/index.html</loc>
-    <lastmod>2026-09-21T09:34:01.066Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.199Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2022_06_15_DSbootcamp/index.html</loc>
-    <lastmod>2026-09-21T09:34:01.056Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.188Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2023_06_01_blipss/index.html</loc>
-    <lastmod>2026-09-21T09:34:01.068Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.203Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/boardgames.html</loc>
@@ -74,10 +74,14 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects.html</loc>
-    <lastmod>2026-09-21T09:34:01.051Z</lastmod>
+    <lastmod>2026-12-26T23:13:24.180Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/about.html</loc>
     <lastmod>2026-12-24T18:22:36.078Z</lastmod>
+  </url>
+  <url>
+    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day2-diffusion-llms.html</loc>
+    <lastmod>2026-12-26T23:11:28.546Z</lastmod>
   </url>
 </urlset>
