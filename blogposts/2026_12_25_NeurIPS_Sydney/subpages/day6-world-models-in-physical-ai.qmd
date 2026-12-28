@@ -1,5 +1,5 @@
 ---
-title: "World Models for Physical AI"
+title: "XAI4Science - Knowledge Discovery and Trust through Interpretable Foundation Models"
 toc: false
 ---
 ---

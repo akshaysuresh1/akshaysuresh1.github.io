@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://akshaysuresh1.com/index.html</loc>
-    <lastmod>2026-12-26T23:14:24.804Z</lastmod>
+    <lastmod>2026-12-28T15:58:32.717Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blog.html</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/awards.html</loc>
-    <lastmod>2026-09-21T09:34:00.830Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.913Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2024_05_14_LiDARSolarPotential/index.html</loc>
@@ -34,27 +34,39 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2024_01_19_AIigningAIwithClimate/index.html</loc>
-    <lastmod>2026-09-21T09:34:00.832Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.916Z</lastmod>
   </url>
   <url>
-    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day1-abaka-ai.html</loc>
-    <lastmod>2026-12-24T19:41:10.575Z</lastmod>
+    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day6-world-models-in-physical-ai.html</loc>
+    <lastmod>2026-12-28T15:56:31.349Z</lastmod>
   </url>
   <url>
-    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/index.html</loc>
-    <lastmod>2026-12-28T15:55:22.794Z</lastmod>
+    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day2-diffusion-llms.html</loc>
+    <lastmod>2026-12-26T23:11:28.546Z</lastmod>
+  </url>
+  <url>
+    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day7-xai4science.html</loc>
+    <lastmod>2026-12-28T15:58:02.833Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2024_10_01_CO2emissions/index.html</loc>
-    <lastmod>2026-12-24T18:46:59.861Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.916Z</lastmod>
+  </url>
+  <url>
+    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/index.html</loc>
+    <lastmod>2026-12-28T15:56:49.247Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day1-biohub.html</loc>
-    <lastmod>2026-12-25T12:17:46.531Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.928Z</lastmod>
+  </url>
+  <url>
+    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day1-abaka-ai.html</loc>
+    <lastmod>2026-12-26T23:13:23.928Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/blogposts/2024_01_07_AI4Science/index.html</loc>
-    <lastmod>2026-09-21T09:34:00.830Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.914Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects/2023_05_01_agriviz/index.html</loc>
@@ -70,7 +82,7 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/boardgames.html</loc>
-    <lastmod>2026-09-21T09:34:00.841Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.929Z</lastmod>
   </url>
   <url>
     <loc>https://akshaysuresh1.com/projects.html</loc>
@@ -78,14 +90,6 @@
   </url>
   <url>
     <loc>https://akshaysuresh1.com/about.html</loc>
-    <lastmod>2026-12-24T18:22:36.078Z</lastmod>
-  </url>
-  <url>
-    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day2-diffusion-llms.html</loc>
-    <lastmod>2026-12-26T23:11:28.546Z</lastmod>
-  </url>
-  <url>
-    <loc>https://akshaysuresh1.com/blogposts/2026_12_25_NeurIPS_Sydney/subpages/day6-world-models-in-physical-ai.html</loc>
-    <lastmod>2026-12-28T15:53:59.158Z</lastmod>
+    <lastmod>2026-12-26T23:13:23.913Z</lastmod>
   </url>
 </urlset>

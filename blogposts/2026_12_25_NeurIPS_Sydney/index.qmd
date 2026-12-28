@@ -43,6 +43,6 @@ The content below reflects my personal takeaways from the talks I found appealin
     - **Invited Talk:** The Future of AI Evaluation (José Hernández-Orallo, University of Cambridge, UK)
     - Orals 3D: Time Series, Earth & Climate Modeling
 - Day 6: [World Models for Physical AI (Workshop)](subpages/day6-world-models-in-physical-ai.qmd)
-- Day 7: XAI4Science - Knowledge Discovery and Trust through Interpretable Foundation Models (Workshop) 
+- Day 7: [XAI4Science - Knowledge Discovery and Trust through Interpretable Foundation Models (Workshop)](subpages/day7-xai4science.qmd) 
 
 *LLM Usage Disclosure: I used Claude&nbsp;AI to organize and draft the detailed summaries above from live notes I prepared during the conference. I have manually cross-checked and verified all cited references for scientific accuracy.*

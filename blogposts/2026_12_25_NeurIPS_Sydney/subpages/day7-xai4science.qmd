@@ -1,0 +1,12 @@
+---
+title: "World Models for Physical AI"
+toc: false
+---
+---
+
+:::{.callout-note}
+## Resources
+
+* Workshop homepage:[Link](https://xai4science.github.io/)
+:::
+<div class="small-space"></div>
