@@ -66,7 +66,7 @@ The first term has no trainable parameters. The middle terms teach each reverse 
 
 An AR model must read its weights and key-value (KV) cache from memory to produce each new token. At small batch sizes, memory bandwidth often limits speed more than compute does.
 
-Speculative decoding eases this bottleneck with two models. A small drafter proposes several tokens. The large target model then checks them all in one parallel pass. Each token is accepted with a probability that compares the target and drafter distributions. At the first rejection, the remaining draft is discarded and a corrected token is sampled. The output follows the target model’s distribution exactly. In effect, we spend spare compute to make fewer trips to memory. Thos approach has a few limitations. 
+Speculative decoding eases this bottleneck with two models. A small drafter proposes several tokens. The large target model then checks them all in one parallel pass. Each token is accepted with a probability that compares the target and drafter distributions. At the first rejection, the remaining draft is discarded and a corrected token is sampled. The output follows the target model’s distribution exactly. In effect, we spend spare compute to make fewer trips to memory. This approach has a few limitations. 
 
 1. A good drafter must be designed, trained, and kept aligned with the target. 
 2. Speedups also shrink at large batch sizes. Little compute is spare there, and checking rejected tokens is wasted work. Some configurations even become slower than plain AR decoding. 
