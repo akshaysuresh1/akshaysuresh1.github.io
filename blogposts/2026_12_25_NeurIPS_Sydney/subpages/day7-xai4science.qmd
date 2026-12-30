@@ -1,5 +1,5 @@
 ---
-title: "World Models for Physical AI"
+title: "XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models"
 toc: false
 ---
 ---
@@ -7,6 +7,76 @@ toc: false
 :::{.callout-note}
 ## Resources
 
-* Workshop homepage:[Link](https://xai4science.github.io/)
+* Workshop homepage: [Link](https://xai4science.github.io/)
 :::
 <div class="small-space"></div>
+
+Foundation models have entered high-stakes real-world settings, which makes a practical question more pressing. What is happening inside them, and how much should we trust it? Answers matter to researchers. They also matter to clinicians, policymakers, and others who must act on a model’s output.
+
+The [XAI4Science workshop](https://xai4science.github.io/) took up this question on December&nbsp;12 at NeurIPS&nbsp;2026 in Sydney. The program listed five invited talks, a panel, four contributed talks, and two poster sessions. Here are the ideas that stayed with me.
+
+## XAI for Medicine
+
+Hugues Turbé of the University of Geneva asked what explainable AI (XAI) can do for medicine. His framework ([Turbé et al., 2026](https://arxiv.org/abs/2612.26658)) splits explainability into two linked processes.
+
+* **Characterization:** Building a simplified account of how a model reaches decisions or what it represents internally. 
+* **Communication:** Presenting that account so a particular stakeholder can understand it and act on it.
+
+The XAI toolbox for foundation models is large. It includes probes of internal representations ([Alain & Bengio, 2016](https://arxiv.org/abs/1610.01644)), concept bottleneck models ([Koh PW et al., 2020](https://arxiv.org/abs/2007.04612)), sparse autoencoders ([Cunningham H et al., 2024](https://arxiv.org/abs/2309.08600)), and Shapley value attributions ([Lundberg & Lee, 2017](https://arxiv.org/abs/1705.07874)). Chain-of-thought text is sometimes added to this list. It needs caution, because a model’s stated reasoning may not reflect what actually drove its answer ([Turpin et al., 2023](https://arxiv.org/abs/2305.04388)).
+
+It also helps to ask what kind of claim an explanation supports ([Turbé et al., 2026](https://arxiv.org/abs/2612.26658)).
+
+* **Associational** claims describe relationships among inputs, internal states, and outputs.
+* **Interventional** claims describe how behavior changes when we modify an input or internal component.
+* **Counterfactual** claims ask what the model would have produced for one observed case under a hypothetical change.
+
+No XAI method supports all three claims by default. A probe can show that information is present. It cannot show that the model uses it. All three levels also describe the model. They do not by themselves establish cause and effect in the patient.
+
+Further, evaluation has two sides. Technical evaluation asks whether an explanation supports its claim about the model. Faithfulness, robustness, and completeness are examples of technical evaluation criteria. User-centered evaluation asks whether the intended user understands what they should in a specific context. One example is to compare explanation formats with clinicians on a realistic task.
+
+### Liability and the pull toward deference
+Turbé also raised the legal side. Clinicians may need to scrutinize an AI recommendation and justify following or overriding it. The scenario below is a simplified model of the incentives. It is not a statement of current law. Real liability depends on the jurisdiction and the facts.
+
+| Question | AI without explanation | AI with a faithful explanation |
+| --- | --- | --- |
+| What does the clinician receive? | A prediction | A prediction and its basis |
+| What if correct advice is overridden and harm follows? | The clinician may bear liability alone. | The clinician can document why they disagreed. |
+| What if incorrect advice is followed and harm occurs? | Liability may be shared with the manufacturer if the product is defective. | The clinician has a better chance to catch the error first. |
+| What is the incentive? | Defer to AI to limit personal liability. | Exercise independent judgment. |
+
+## Interpretability driven by the application
+David Rolnick of McGill University and Mila spoke about AI for climate. His message was that the intended application must shape the method. That includes the properties of the data and the needs of the user. His examples spanned AI for weather and climate prediction, forest monitoring, and biodiversity. Interpretability can take several forms here.
+
+* Using machine learning (ML) to discover structure
+* Incorporating structure into ML
+* Incorporating ML into existing structure
+* Combining ML outputs with structure
+
+David also noted that interpretability is often a proxy for another goal. We may want users to be persuaded that a system works. We may want reliable performance across conditions. There can be better routes to those goals.
+
+One warning stayed with me. A shiny interface can convince users that a bad tool is good. A detailed map looks authoritative even when the content may be incorrect. 
+
+## Contributed talks that caught my eye
+
+1. **[Jake Kovalic’s  work on steering of genomic foundation models](https://jwkova.github.io/blog/codon-frame/):**
+
+    First, some biology. An mRNA strand contains a coding sequence flanked by untranslated regions. The ribosome reads the coding sequence in groups of three nucleotides called codons. Most codons specify one amino acid. A few signal the ribosome to stop. A nucleotide’s position within its codon (first, second, or third) is its codon phase.
+
+    The team studied four genomic models. Their most striking results came from MIMIC ([Golkar et al., 2026](https://arxiv.org/abs/2604.24506)), a model trained on both RNA and protein. At the first layer, its representations grouped by nucleotide identity. Deeper in the encoder, coding positions reorganized into three clusters matching the three codon phases. In a two-dimensional projection, they looked like the blades of a fan set about 120&nbsp;degrees apart. Non-coding positions behaved differently. They stayed grouped by nucleotide and showed no phase structure.
+
+    Then came the causal test. The researchers rotated the codon phase component of the internal representation by 120&nbsp;degrees. The input mRNA did not change. MIMIC’s protein decoder now read the sequence in a frame shifted by one nucleotide. Rotating the other way shifted the frame in the opposite direction. Random rotations of matched size disrupted translation without the same targeted shift.
+
+    This study is a neat example of causal steering. It shows that the model does not merely encode codon phase, it uses it in its decoding. Note that this finding must not be assumed as default for every genomic model. It was much weaker or absent in the other models tested.
+
+2. **Intervening in a weather model ([Philine Lou Bommer et al., 2026](https://arxiv.org/abs/2612.16160)):**
+    
+    Philine’s work explored two case studies with Aurora ([Bodnar et al., 2025](https://doi.org/10.1038/s41586-025-09005-y)), a foundation model of the Earth system.
+    
+    The first concerned the El Niño-Southern Oscillation (ENSO). The team used linear probes to find an internal direction linked to ENSO. Adding that direction could strengthen or reverse predicted events. The resulting global patterns agreed well with known climate responses.
+    
+    The second concerned a known bias in Aurora. Aurora systematically underestimates the maximum sustained wind speed of tropical cyclones. Prior work suggests it may inherit this bias from the ERA5 reanalysis data used in training. Here, simple steering did not work. Wind speed was poorly captured by linear probes. The storm also moves, while the model’s internal tokens stay tied to fixed locations.
+    
+    A small trained adapter initialized from the probe did better. It reduced wind speed error by about 24% at a 24-hour lead time and 16% at 120&nbsp;hours. This is a learned correction, which is more than simple steering. It also has limits. Statistical post-processing was more accurate for wind speed in some ocean basins. The adapter better preserved the link between wind and pressure. However, it made the spatial wind field agree less well with satellite observations.
+
+### My takeaway
+The lesson I draw from the XAI workshop is to match the evidence to the claim. Decoding a concept shows that it is there. Interventions test whether the model uses the concept. Neither shows that a user will understand it or make a better decision. That requires its own evaluation.

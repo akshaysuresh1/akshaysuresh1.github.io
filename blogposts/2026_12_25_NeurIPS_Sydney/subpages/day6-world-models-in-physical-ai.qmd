@@ -1,5 +1,5 @@
 ---
-title: "XAI4Science - Knowledge Discovery and Trust through Interpretable Foundation Models"
+title: "World Models for Physical AI"
 toc: false
 ---
 ---
@@ -7,7 +7,7 @@ toc: false
 :::{.callout-note}
 ## Resources
 
-* Workshop homepage:[Link](https://www.worldmodels-physicalai.com/)
+* Workshop homepage: [Link](https://www.worldmodels-physicalai.com/)
 :::
 <div class="small-space"></div>
 

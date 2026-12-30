@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>World Models for Physical AI</title>
+<title>XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -85,7 +85,8 @@ gtag('config', 'G-HVXS56J8T6', { 'anonymize_ip': true});
 </script>
 
 
-<meta property="og:title" content="World Models for Physical AI">
+<meta property="og:title" content="XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models">
+<meta property="og:description" content="">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -154,7 +155,7 @@ gtag('config', 'G-HVXS56J8T6', { 'anonymize_ip': true});
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">World Models for Physical AI</h1>
+<h1 class="title">XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models</h1>
 </div>
 
 
@@ -183,15 +184,105 @@ gtag('config', 'G-HVXS56J8T6', { 'anonymize_ip': true});
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Workshop homepage:<a href="https://xai4science.github.io/">Link</a></li>
+<li>Workshop homepage: <a href="https://xai4science.github.io/">Link</a></li>
 </ul>
 </div>
 </div>
 <div class="small-space">
 
 </div>
+<p>Foundation models have entered high-stakes real-world settings, which makes a practical question more pressing. What is happening inside them, and how much should we trust it? Answers matter to researchers. They also matter to clinicians, policymakers, and others who must act on a model’s output.</p>
+<p>The <a href="https://xai4science.github.io/">XAI4Science workshop</a> took up this question on December&nbsp;12 at NeurIPS&nbsp;2026 in Sydney. The program listed five invited talks, a panel, four contributed talks, and two poster sessions. Here are the ideas that stayed with me.</p>
+<section id="xai-for-medicine" class="level2">
+<h2 class="anchored" data-anchor-id="xai-for-medicine">XAI for Medicine</h2>
+<p>Hugues Turbé of the University of Geneva asked what explainable AI (XAI) can do for medicine. His framework (<a href="https://arxiv.org/abs/2612.26658">Turbé et al., 2026</a>) splits explainability into two linked processes.</p>
+<ul>
+<li><strong>Characterization:</strong> Building a simplified account of how a model reaches decisions or what it represents internally.</li>
+<li><strong>Communication:</strong> Presenting that account so a particular stakeholder can understand it and act on it.</li>
+</ul>
+<p>The XAI toolbox for foundation models is large. It includes probes of internal representations (<a href="https://arxiv.org/abs/1610.01644">Alain &amp; Bengio, 2016</a>), concept bottleneck models (<a href="https://arxiv.org/abs/2007.04612">Koh PW et al., 2020</a>), sparse autoencoders (<a href="https://arxiv.org/abs/2309.08600">Cunningham H et al., 2024</a>), and Shapley value attributions (<a href="https://arxiv.org/abs/1705.07874">Lundberg &amp; Lee, 2017</a>). Chain-of-thought text is sometimes added to this list. It needs caution, because a model’s stated reasoning may not reflect what actually drove its answer (<a href="https://arxiv.org/abs/2305.04388">Turpin et al., 2023</a>).</p>
+<p>It also helps to ask what kind of claim an explanation supports (<a href="https://arxiv.org/abs/2612.26658">Turbé et al., 2026</a>).</p>
+<ul>
+<li><strong>Associational</strong> claims describe relationships among inputs, internal states, and outputs.</li>
+<li><strong>Interventional</strong> claims describe how behavior changes when we modify an input or internal component.</li>
+<li><strong>Counterfactual</strong> claims ask what the model would have produced for one observed case under a hypothetical change.</li>
+</ul>
+<p>No XAI method supports all three claims by default. A probe can show that information is present. It cannot show that the model uses it. All three levels also describe the model. They do not by themselves establish cause and effect in the patient.</p>
+<p>Further, evaluation has two sides. Technical evaluation asks whether an explanation supports its claim about the model. Faithfulness, robustness, and completeness are examples of technical evaluation criteria. User-centered evaluation asks whether the intended user understands what they should in a specific context. One example is to compare explanation formats with clinicians on a realistic task.</p>
+<section id="liability-and-the-pull-toward-deference" class="level3">
+<h3 class="anchored" data-anchor-id="liability-and-the-pull-toward-deference">Liability and the pull toward deference</h3>
+<p>Turbé also raised the legal side. Clinicians may need to scrutinize an AI recommendation and justify following or overriding it. The scenario below is a simplified model of the incentives. It is not a statement of current law. Real liability depends on the jurisdiction and the facts.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>AI without explanation</th>
+<th>AI with a faithful explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What does the clinician receive?</td>
+<td>A prediction</td>
+<td>A prediction and its basis</td>
+</tr>
+<tr class="even">
+<td>What if correct advice is overridden and harm follows?</td>
+<td>The clinician may bear liability alone.</td>
+<td>The clinician can document why they disagreed.</td>
+</tr>
+<tr class="odd">
+<td>What if incorrect advice is followed and harm occurs?</td>
+<td>Liability may be shared with the manufacturer if the product is defective.</td>
+<td>The clinician has a better chance to catch the error first.</td>
+</tr>
+<tr class="even">
+<td>What is the incentive?</td>
+<td>Defer to AI to limit personal liability.</td>
+<td>Exercise independent judgment.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="interpretability-driven-by-the-application" class="level2">
+<h2 class="anchored" data-anchor-id="interpretability-driven-by-the-application">Interpretability driven by the application</h2>
+<p>David Rolnick of McGill University and Mila spoke about AI for climate. His message was that the intended application must shape the method. That includes the properties of the data and the needs of the user. His examples spanned AI for weather and climate prediction, forest monitoring, and biodiversity. Interpretability can take several forms here.</p>
+<ul>
+<li>Using machine learning (ML) to discover structure</li>
+<li>Incorporating structure into ML</li>
+<li>Incorporating ML into existing structure</li>
+<li>Combining ML outputs with structure</li>
+</ul>
+<p>David also noted that interpretability is often a proxy for another goal. We may want users to be persuaded that a system works. We may want reliable performance across conditions. There can be better routes to those goals.</p>
+<p>One warning stayed with me. A shiny interface can convince users that a bad tool is good. A detailed map looks authoritative even when the content may be incorrect.</p>
+</section>
+<section id="contributed-talks-that-caught-my-eye" class="level2">
+<h2 class="anchored" data-anchor-id="contributed-talks-that-caught-my-eye">Contributed talks that caught my eye</h2>
+<ol type="1">
+<li><p><strong><a href="https://jwkova.github.io/blog/codon-frame/">Jake Kovalic’s work on steering of genomic foundation models</a>:</strong></p>
+<p>First, some biology. An mRNA strand contains a coding sequence flanked by untranslated regions. The ribosome reads the coding sequence in groups of three nucleotides called codons. Most codons specify one amino acid. A few signal the ribosome to stop. A nucleotide’s position within its codon (first, second, or third) is its codon phase.</p>
+<p>The team studied four genomic models. Their most striking results came from MIMIC (<a href="https://arxiv.org/abs/2604.24506">Golkar et al., 2026</a>), a model trained on both RNA and protein. At the first layer, its representations grouped by nucleotide identity. Deeper in the encoder, coding positions reorganized into three clusters matching the three codon phases. In a two-dimensional projection, they looked like the blades of a fan set about 120&nbsp;degrees apart. Non-coding positions behaved differently. They stayed grouped by nucleotide and showed no phase structure.</p>
+<p>Then came the causal test. The researchers rotated the codon phase component of the internal representation by 120&nbsp;degrees. The input mRNA did not change. MIMIC’s protein decoder now read the sequence in a frame shifted by one nucleotide. Rotating the other way shifted the frame in the opposite direction. Random rotations of matched size disrupted translation without the same targeted shift.</p>
+<p>This study is a neat example of causal steering. It shows that the model does not merely encode codon phase, it uses it in its decoding. Note that this finding must not be assumed as default for every genomic model. It was much weaker or absent in the other models tested.</p></li>
+<li><p><strong>Intervening in a weather model (<a href="https://arxiv.org/abs/2612.16160">Philine Lou Bommer et al., 2026</a>):</strong></p>
+<p>Philine’s work explored two case studies with Aurora (<a href="https://doi.org/10.1038/s41586-025-09005-y">Bodnar et al., 2025</a>), a foundation model of the Earth system.</p>
+<p>The first concerned the El Niño-Southern Oscillation (ENSO). The team used linear probes to find an internal direction linked to ENSO. Adding that direction could strengthen or reverse predicted events. The resulting global patterns agreed well with known climate responses.</p>
+<p>The second concerned a known bias in Aurora. Aurora systematically underestimates the maximum sustained wind speed of tropical cyclones. Prior work suggests it may inherit this bias from the ERA5 reanalysis data used in training. Here, simple steering did not work. Wind speed was poorly captured by linear probes. The storm also moves, while the model’s internal tokens stay tied to fixed locations.</p>
+<p>A small trained adapter initialized from the probe did better. It reduced wind speed error by about 24% at a 24-hour lead time and 16% at 120&nbsp;hours. This is a learned correction, which is more than simple steering. It also has limits. Statistical post-processing was more accurate for wind speed in some ocean basins. The adapter better preserved the link between wind and pressure. However, it made the spatial wind field agree less well with satellite observations.</p></li>
+</ol>
+<section id="my-takeaway" class="level3">
+<h3 class="anchored" data-anchor-id="my-takeaway">My takeaway</h3>
+<p>The lesson I draw from the XAI workshop is to match the evidence to the claim. Decoding a concept shows that it is there. Interventions test whether the model uses the concept. Neither shows that a user will understand it or make a better decision. That requires its own evaluation.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

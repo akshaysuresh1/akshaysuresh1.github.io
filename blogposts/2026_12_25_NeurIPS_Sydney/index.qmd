@@ -23,6 +23,8 @@ My research philosophy is to dive deep into a particular domain for a period of 
 ## Disclaimer
 The content below reflects my personal takeaways from the talks I found appealing at the conference and may not capture everything presented. If you notice any inconsistencies with the speakers' original remarks, please feel free to reach out.
 :::
+<div class="small-space"></div>
+
 - Day 1: Expos
     - [Training Data Expires Faster Than Ever (Tom Tang, Abaka AI)](subpages/day1-abaka-ai.qmd)
     - [From Representation to Discovery: A World Model of Protein Biology (Biohub)](subpages/day1-biohub.qmd)
@@ -45,4 +47,4 @@ The content below reflects my personal takeaways from the talks I found appealin
 - Day 6: [World Models for Physical AI (Workshop)](subpages/day6-world-models-in-physical-ai.qmd)
 - Day 7: [XAI4Science - Knowledge Discovery and Trust through Interpretable Foundation Models (Workshop)](subpages/day7-xai4science.qmd) 
 
-*LLM Usage Disclosure: I used Claude&nbsp;AI to organize and draft the detailed summaries above from live notes I prepared during the conference. I have manually cross-checked and verified all cited references for scientific accuracy.*
+*LLM Usage Disclosure: I used Claude&nbsp;AI to organize and draft the session-wise highlights above from live notes I gathered during the conference. I have manually cross-checked and verified all cited references for scientific accuracy.*
